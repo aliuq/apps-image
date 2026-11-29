@@ -1,6 +1,6 @@
 FROM alpine/git AS source
 WORKDIR /app
-ARG VERSION=26.10.0
+ARG VERSION=26.11.0
 RUN git clone --branch ${VERSION} https://github.com/usememos/telegram-integration .
 
 # Build stage
@@ -10,7 +10,7 @@ COPY --from=source /app/go.mod ./
 COPY --from=source /app/go.sum ./
 RUN go mod download
 COPY --from=source /app .
-RUN CGO_ENABLED=0 go build -o memogram ./bin/memogram
+RUN CGO_ENABLED=0 go build -o memogram ./cmd/memogram
 RUN chmod +x memogram
 
 # Run stage
