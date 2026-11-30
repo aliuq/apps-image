@@ -6,13 +6,8 @@ ENV NODE_ENV=production \
 
 WORKDIR /app
 
-RUN addgroup -S -g 1001 posewear && \
-    adduser -S -u 1001 -G posewear posewear
-
-COPY --chown=posewear:posewear ./app/dist ./dist
-COPY --chown=posewear:posewear ./server.js ./server.js
-
-USER posewear
+COPY ./app/dist ./dist
+COPY ./server.js ./server.js
 
 EXPOSE 80
 
