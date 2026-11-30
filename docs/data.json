@@ -1,7 +1,38 @@
 {
-  "generated": "2026-11-30T02:03:21.000Z",
+  "generated": "2026-11-30T02:03:27.000Z",
   "total": 26,
   "apps": [
+    {
+      "name": "orca",
+      "type": "app",
+      "title": "Orca",
+      "slogan": "Bots inside your agent IDE.",
+      "description": "Run a fleet of coding agents across desktop, mobile, and remote workspaces.",
+      "license": "MIT",
+      "variants": {
+        "latest": {
+          "version": "1.4.283",
+          "sha": "3842d9b4e5272236ccafd4bbec54bd40305d6aec",
+          "checkver": {
+            "type": "tag",
+            "repo": "stablyai/orca",
+            "tagPattern": "^v\\d+\\.\\d+\\.\\d+$",
+            "branch": "main",
+            "processFiles": [
+              "Dockerfile"
+            ]
+          },
+          "enabled": true
+        }
+      },
+      "context": "apps/orca",
+      "readme": "README.md",
+      "skip": false,
+      "category": "app",
+      "readmePath": "apps/orca",
+      "hasReadme": true,
+      "updatedAt": "2026-11-30T02:03:27.000Z"
+    },
     {
       "name": "icones",
       "type": "app",
@@ -61,37 +92,6 @@
       "readmePath": "apps/posewear",
       "hasReadme": true,
       "updatedAt": "2026-11-29T18:55:31.000Z"
-    },
-    {
-      "name": "orca",
-      "type": "app",
-      "title": "Orca",
-      "slogan": "Bots inside your agent IDE.",
-      "description": "Run a fleet of coding agents across desktop, mobile, and remote workspaces.",
-      "license": "MIT",
-      "variants": {
-        "latest": {
-          "version": "1.4.282",
-          "sha": "9cc3ce4f5b974578bc39a907e20bb0e3631e7b3a",
-          "checkver": {
-            "type": "tag",
-            "repo": "stablyai/orca",
-            "tagPattern": "^v\\d+\\.\\d+\\.\\d+$",
-            "branch": "main",
-            "processFiles": [
-              "Dockerfile"
-            ]
-          },
-          "enabled": true
-        }
-      },
-      "context": "apps/orca",
-      "readme": "README.md",
-      "skip": false,
-      "category": "app",
-      "readmePath": "apps/orca",
-      "hasReadme": true,
-      "updatedAt": "2026-11-29T10:12:41.000Z"
     },
     {
       "name": "dashboard-icons",
