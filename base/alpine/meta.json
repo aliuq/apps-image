@@ -5,7 +5,7 @@
   "variants": {
     "latest": {
       "version": "3.24.4",
-      "sha": "b70ea779fcd2280cc1a5d1b9952a1975a35ca216",
+      "sha": "aefefb5145f3b72fb55bb0c321bb7d37617cb619",
       "checkver": {
         "type": "manual"
       }
