@@ -1,7 +1,33 @@
 {
-  "generated": "2026-11-30T02:03:27.000Z",
+  "generated": "2026-11-30T08:53:09.000Z",
   "total": 26,
   "apps": [
+    {
+      "name": "alpine",
+      "type": "base",
+      "description": "Alpine Linux 3.24",
+      "variants": {
+        "latest": {
+          "version": "3.24.4",
+          "sha": "aefefb5145f3b72fb55bb0c321bb7d37617cb619",
+          "checkver": {
+            "type": "manual",
+            "branch": "main",
+            "processFiles": [
+              "Dockerfile"
+            ]
+          },
+          "enabled": true
+        }
+      },
+      "context": "base/alpine",
+      "readme": "README.md",
+      "skip": false,
+      "category": "base",
+      "readmePath": "base/alpine",
+      "hasReadme": false,
+      "updatedAt": "2026-11-30T08:53:09.000Z"
+    },
     {
       "name": "orca",
       "type": "app",
@@ -703,32 +729,6 @@
       "readmePath": "base/nginx",
       "hasReadme": false,
       "updatedAt": "2026-10-22T09:16:58.000Z"
-    },
-    {
-      "name": "alpine",
-      "type": "base",
-      "description": "Alpine Linux 3.24",
-      "variants": {
-        "latest": {
-          "version": "3.24.3",
-          "sha": "b70ea779fcd2280cc1a5d1b9952a1975a35ca216",
-          "checkver": {
-            "type": "manual",
-            "branch": "main",
-            "processFiles": [
-              "Dockerfile"
-            ]
-          },
-          "enabled": true
-        }
-      },
-      "context": "base/alpine",
-      "readme": "README.md",
-      "skip": false,
-      "category": "base",
-      "readmePath": "base/alpine",
-      "hasReadme": false,
-      "updatedAt": "2026-10-22T09:08:12.000Z"
     },
     {
       "name": "telemirror",
