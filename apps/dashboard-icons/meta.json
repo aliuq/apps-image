@@ -7,8 +7,8 @@
   "license": "Apache-2.0",
   "variants": {
     "latest": {
-      "version": "26617a5",
-      "sha": "26617a58c6989101429e7035d0aa40f537cf5d16",
+      "version": "3ddc5fe",
+      "sha": "3ddc5fe579240c45d6597519d1dd5e0a8ae54f10",
       "checkver": {
         "type": "sha",
         "repo": "homarr-labs/dashboard-icons"
