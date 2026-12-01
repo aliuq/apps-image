@@ -1,7 +1,38 @@
 {
-  "generated": "2026-12-01T19:07:49.000Z",
+  "generated": "2026-12-01T19:07:55.000Z",
   "total": 26,
   "apps": [
+    {
+      "name": "orca",
+      "type": "app",
+      "title": "Orca",
+      "slogan": "Bots inside your agent IDE.",
+      "description": "Run a fleet of coding agents across desktop, mobile, and remote workspaces.",
+      "license": "MIT",
+      "variants": {
+        "latest": {
+          "version": "1.4.285",
+          "sha": "d363d41b6f31840b566b9d810ef327acf83331e0",
+          "checkver": {
+            "type": "tag",
+            "repo": "stablyai/orca",
+            "tagPattern": "^v\\d+\\.\\d+\\.\\d+$",
+            "branch": "main",
+            "processFiles": [
+              "Dockerfile"
+            ]
+          },
+          "enabled": true
+        }
+      },
+      "context": "apps/orca",
+      "readme": "README.md",
+      "skip": false,
+      "category": "app",
+      "readmePath": "apps/orca",
+      "hasReadme": true,
+      "updatedAt": "2026-12-01T19:07:55.000Z"
+    },
     {
       "name": "dashboard-icons",
       "type": "app",
@@ -108,37 +139,6 @@
       "readmePath": "apps/excalidraw",
       "hasReadme": false,
       "updatedAt": "2026-12-01T19:07:43.000Z"
-    },
-    {
-      "name": "orca",
-      "type": "app",
-      "title": "Orca",
-      "slogan": "Bots inside your agent IDE.",
-      "description": "Run a fleet of coding agents across desktop, mobile, and remote workspaces.",
-      "license": "MIT",
-      "variants": {
-        "latest": {
-          "version": "1.4.284",
-          "sha": "d02f63665294434d86853308bdff93e484b43ca2",
-          "checkver": {
-            "type": "tag",
-            "repo": "stablyai/orca",
-            "tagPattern": "^v\\d+\\.\\d+\\.\\d+$",
-            "branch": "main",
-            "processFiles": [
-              "Dockerfile"
-            ]
-          },
-          "enabled": true
-        }
-      },
-      "context": "apps/orca",
-      "readme": "README.md",
-      "skip": false,
-      "category": "app",
-      "readmePath": "apps/orca",
-      "hasReadme": true,
-      "updatedAt": "2026-11-30T11:26:41.000Z"
     },
     {
       "name": "alpine",
