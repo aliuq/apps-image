@@ -5,8 +5,8 @@
   "description": "weserv 是一个用于快速生成图像的 API",
   "variants": {
     "latest": {
-      "version": "59fa7bd",
-      "sha": "59fa7bd315a354b1f8e92845f4eadd83bc5f8bf2",
+      "version": "efa3715",
+      "sha": "efa3715cbf170262a50bac91522c9f28724d07c6",
       "checkver": {
         "type": "sha",
         "repo": "weserv/images",
@@ -21,8 +21,8 @@
       }
     },
     "alpine": {
-      "version": "59fa7bd",
-      "sha": "59fa7bd315a354b1f8e92845f4eadd83bc5f8bf2",
+      "version": "efa3715",
+      "sha": "efa3715cbf170262a50bac91522c9f28724d07c6",
       "checkver": {
         "type": "sha",
         "repo": "weserv/images",
