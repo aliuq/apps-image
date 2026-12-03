@@ -2,20 +2,20 @@
 
 set -euxo pipefail
 
-VERSION="ea74995"
+VERSION="c2fe379"
 
 # Clone the repository
 mkdir -p app && cd app
 git clone https://github.com/excalidraw/excalidraw . && git checkout $VERSION
 
-# Install Node.js and Yarn
-mise use node@22 yarn@1 -g
+# Install the toolchain required by the upstream package metadata
+mise use node@22 pnpm@11.28.12 -g
 
-yarn install --frozen-lockfile --network-timeout 600000
+pnpm install --frozen-lockfile
 
-NODE_ENV=production yarn build:app:docker
+NODE_ENV=production pnpm build:app:docker
 
 # Clear files that are not needed in the Docker build context
 rm -rf .git
 rm -rf node_modules
-yarn cache clean || true
+pnpm store prune || true
