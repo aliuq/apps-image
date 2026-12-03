@@ -80,6 +80,36 @@
       "updatedAt": "2026-12-03T18:13:59.000Z"
     },
     {
+      "name": "posewear",
+      "type": "app",
+      "title": "衣姿 PoseWear",
+      "slogan": "姿势、服装、人像参考图库，附中英文提示词，可在浏览器里 AI 试穿",
+      "description": "PoseWear 是一个纯静态参考图站点：姿势、深度姿势、服装、动画服装、人像、发型、表情、历代服饰、场景、光影、道具和家具图库，附中英文提示词，可在浏览器中用自备 API Key 进行 AI 试穿",
+      "license": "MIT",
+      "variants": {
+        "latest": {
+          "version": "8dbc881",
+          "sha": "8dbc8815d059f3b42ce196fd757657b23f2cc8a9",
+          "checkver": {
+            "type": "sha",
+            "repo": "https://github.com/atuizz/posewear",
+            "branch": "main",
+            "processFiles": [
+              "Dockerfile"
+            ]
+          },
+          "enabled": true
+        }
+      },
+      "context": "apps/posewear",
+      "readme": "README.md",
+      "skip": false,
+      "category": "app",
+      "readmePath": "apps/posewear",
+      "hasReadme": true,
+      "updatedAt": "2026-12-03T16:53:56.000Z"
+    },
+    {
       "name": "dashboard-icons",
       "type": "app",
       "title": "Dashboard Icons",
@@ -426,36 +456,6 @@
       "readmePath": "apps/icones",
       "hasReadme": true,
       "updatedAt": "2026-11-30T02:03:21.000Z"
-    },
-    {
-      "name": "posewear",
-      "type": "app",
-      "title": "衣姿 PoseWear",
-      "slogan": "姿势、服装、人像参考图库，附中英文提示词，可在浏览器里 AI 试穿",
-      "description": "PoseWear 是一个纯静态参考图站点：姿势、深度姿势、服装、动画服装、人像、发型、表情、历代服饰、场景、光影、道具和家具图库，附中英文提示词，可在浏览器中用自备 API Key 进行 AI 试穿",
-      "license": "MIT",
-      "variants": {
-        "latest": {
-          "version": "b318745",
-          "sha": "b318745fd8f213dd4afeaa6f36f6caf12cef7ef0",
-          "checkver": {
-            "type": "sha",
-            "repo": "https://github.com/atuizz/posewear",
-            "branch": "main",
-            "processFiles": [
-              "Dockerfile"
-            ]
-          },
-          "enabled": true
-        }
-      },
-      "context": "apps/posewear",
-      "readme": "README.md",
-      "skip": false,
-      "category": "app",
-      "readmePath": "apps/posewear",
-      "hasReadme": true,
-      "updatedAt": "2026-11-29T18:55:31.000Z"
     },
     {
       "name": "memogram",
