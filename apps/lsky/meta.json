@@ -21,8 +21,8 @@
       }
     },
     "dev": {
-      "version": "38d52c4",
-      "sha": "38d52c4609eb85236b45ac75acac2ced55174953",
+      "version": "a33e81f",
+      "sha": "a33e81fc8d2fbfb379f5e78238c772f4f1ae649c",
       "checkver": {
         "type": "sha",
         "repo": "https://github.com/lsky-org/lsky-pro"
