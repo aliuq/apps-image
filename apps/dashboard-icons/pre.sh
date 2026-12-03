@@ -2,7 +2,7 @@
 
 set -euxo pipefail
 
-VERSION="527ed65"
+VERSION="a3b1928"
 
 # Store the current working directory to return back later
 old_pwd=$(pwd)
