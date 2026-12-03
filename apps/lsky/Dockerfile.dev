@@ -1,6 +1,6 @@
 FROM alpine/git AS source
 WORKDIR /app
-ARG VERSION=38d52c4
+ARG VERSION=a33e81f
 RUN git clone https://github.com/lsky-org/lsky-pro.git . && git checkout ${VERSION}
 
 FROM node:22.23.4-alpine3.24 AS web
