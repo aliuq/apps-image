@@ -1,7 +1,84 @@
 {
-  "generated": "2026-12-03T16:53:43.000Z",
+  "generated": "2026-12-03T18:13:59.000Z",
   "total": 26,
   "apps": [
+    {
+      "name": "lsky",
+      "type": "app",
+      "title": "兰空图床",
+      "slogan": "兰空图床，轻量级图片云存储系统",
+      "description": "兰空图床(Lsky Pro) - Your photo album on the cloud.",
+      "license": "GPL-3.0",
+      "variants": {
+        "latest": {
+          "version": "2.1",
+          "sha": "923f567e0a93c7291c4c9fc5279da9847ed39f7e",
+          "checkver": {
+            "type": "tag",
+            "repo": "https://github.com/lsky-org/lsky-pro",
+            "branch": "main",
+            "processFiles": [
+              "Dockerfile"
+            ]
+          },
+          "docker": {
+            "tags": [
+              "type=raw,value=latest",
+              "type=raw,value={{version}}"
+            ],
+            "file": "Dockerfile",
+            "images": [
+              "aliuq/lsky",
+              "ghcr.io/aliuq/lsky"
+            ],
+            "platforms": [
+              "linux/amd64",
+              "linux/arm64"
+            ],
+            "push": true,
+            "load": false
+          },
+          "enabled": true
+        },
+        "dev": {
+          "version": "a33e81f",
+          "sha": "a33e81fc8d2fbfb379f5e78238c772f4f1ae649c",
+          "checkver": {
+            "type": "sha",
+            "repo": "https://github.com/lsky-org/lsky-pro",
+            "branch": "main",
+            "processFiles": [
+              "Dockerfile"
+            ]
+          },
+          "docker": {
+            "tags": [
+              "type=raw,value=dev",
+              "type=raw,value=dev-{{sha}}"
+            ],
+            "file": "Dockerfile",
+            "images": [
+              "aliuq/lsky",
+              "ghcr.io/aliuq/lsky"
+            ],
+            "platforms": [
+              "linux/amd64",
+              "linux/arm64"
+            ],
+            "push": true,
+            "load": false
+          },
+          "enabled": true
+        }
+      },
+      "context": "apps/lsky",
+      "readme": "README.md",
+      "skip": false,
+      "category": "app",
+      "readmePath": "apps/lsky",
+      "hasReadme": true,
+      "updatedAt": "2026-12-03T18:13:59.000Z"
+    },
     {
       "name": "dashboard-icons",
       "type": "app",
@@ -1108,83 +1185,6 @@
       "readmePath": "apps/inpaint-web",
       "hasReadme": true,
       "updatedAt": "2025-12-23T14:07:26.000Z"
-    },
-    {
-      "name": "lsky",
-      "type": "app",
-      "title": "兰空图床",
-      "slogan": "兰空图床，轻量级图片云存储系统",
-      "description": "兰空图床(Lsky Pro) - Your photo album on the cloud.",
-      "license": "GPL-3.0",
-      "variants": {
-        "latest": {
-          "version": "2.1",
-          "sha": "923f567e0a93c7291c4c9fc5279da9847ed39f7e",
-          "checkver": {
-            "type": "tag",
-            "repo": "https://github.com/lsky-org/lsky-pro",
-            "branch": "main",
-            "processFiles": [
-              "Dockerfile"
-            ]
-          },
-          "docker": {
-            "tags": [
-              "type=raw,value=latest",
-              "type=raw,value={{version}}"
-            ],
-            "file": "Dockerfile",
-            "images": [
-              "aliuq/lsky",
-              "ghcr.io/aliuq/lsky"
-            ],
-            "platforms": [
-              "linux/amd64",
-              "linux/arm64"
-            ],
-            "push": true,
-            "load": false
-          },
-          "enabled": true
-        },
-        "dev": {
-          "version": "38d52c4",
-          "sha": "38d52c4609eb85236b45ac75acac2ced55174953",
-          "checkver": {
-            "type": "sha",
-            "repo": "https://github.com/lsky-org/lsky-pro",
-            "branch": "main",
-            "processFiles": [
-              "Dockerfile"
-            ]
-          },
-          "docker": {
-            "tags": [
-              "type=raw,value=dev",
-              "type=raw,value=dev-{{sha}}"
-            ],
-            "file": "Dockerfile",
-            "images": [
-              "aliuq/lsky",
-              "ghcr.io/aliuq/lsky"
-            ],
-            "platforms": [
-              "linux/amd64",
-              "linux/arm64"
-            ],
-            "push": true,
-            "load": false
-          },
-          "enabled": true
-        }
-      },
-      "context": "apps/lsky",
-      "readme": "README.md",
-      "skip": false,
-      "category": "app",
-      "readmePath": "apps/lsky",
-      "hasReadme": true,
-      "updatedAt": "2025-12-19T15:27:41.000Z"
     },
     {
       "name": "srcbook",
