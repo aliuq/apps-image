@@ -6,16 +6,17 @@ import type { CheckVariantResult } from './types/index.js'
 import type { CheckVersionType, ImageVariant, Meta } from './types/schema.js'
 import path from 'node:path'
 import process from 'node:process'
+import { GitHub } from '@actions/github/lib/utils'
 import { cyan, green, red, yellow } from 'kolorist'
 import { coerce, compare, valid as semverValid } from 'semver'
-import { CaCheDir, isAct } from './config.js'
+import { CaCheDir, checkVersionConfig, getOctokit, isAct } from './config.js'
 import { Git } from './git.js'
 import { createLogger } from './logger.js'
 
 /**
  * TODO 暂时必须有 `checkver.repo`
  *
- * 类型为 `version`、`sha`、`tag` 时，必须有 `checkver.repo`
+ * 类型为 `version`、`sha`、`tag`、`release` 时，必须有 `checkver.repo`
  * 但是不确定是否将同步镜像也写到里面
  */
 export class VariantContext {
@@ -62,12 +63,18 @@ export class VariantContext {
     this.logger.debug(`Checking...`)
 
     try {
-      if (['version', 'tag', 'sha'].includes(this.type!)) {
-        if (!checkver.repo) {
-          this.logger.warn(yellow('Missing checkver configuration or repo URL'))
-          return
-        }
-        const repoPath = await this.git?.cloneOrUpdateRepo(this.repo, {
+      const usesGit = ['version', 'tag', 'sha'].includes(this.type ?? '')
+      if ((usesGit || this.type === 'release') && !checkver.repo) {
+        this.logger.warn(yellow('Missing checkver configuration or repo URL'))
+        return
+      }
+
+      if (this.type === 'release') {
+        return await this.checkRelease(sha)
+      }
+
+      if (usesGit) {
+        const repoPath = await this.git.cloneOrUpdateRepo(this.repo, {
           branch: checkver.branch,
           targetVersion: checkver.targetVersion,
           context: this.context,
@@ -78,31 +85,8 @@ export class VariantContext {
           this.logger.warn(yellow('Failed to check version, no result returned'))
           return
         }
-        this.logger.data('✅ Done', { variant: this.name, ...result })
 
-        let commitInfo: GitCommitInfo | undefined
-
-        const needsUpdate = version !== result.version || sha !== result.sha
-
-        if (needsUpdate) {
-          const verStr = `${green(version || 'N/A')} → ${green(result.version)}`
-          const shaStr = `${green(sha || 'N/A')} → ${green(result.sha)}`
-          this.logger.debug(`🎉 Needs update, version: ${verStr}, sha: ${shaStr}`)
-
-          commitInfo = await this.git.collectCommitInfo(repoPath, result.sha, sha)
-        }
-
-        const checkResult: CheckVariantResult = {
-          ...result,
-          commitInfo,
-          needsUpdate,
-          variantName: this.name,
-          context: this.context,
-          variant: this.variant,
-        }
-
-        this.logger.debug('Check successful!')
-        return checkResult
+        return await this.buildCheckResult(result, () => this.git.collectCommitInfo(repoPath, result.sha, sha))
       }
       else if (this.type === 'manual') {
         if (!version) {
@@ -140,6 +124,36 @@ export class VariantContext {
     catch (error) {
       this.logger.error(red(`Check failed`), error)
     }
+  }
+
+  private async buildCheckResult(
+    result: { version: string, sha: string },
+    getCommitInfo: () => Promise<GitCommitInfo | undefined>,
+  ): Promise<CheckVariantResult> {
+    this.logger.data('✅ Done', { variant: this.name, ...result })
+
+    const needsUpdate = this.variant.version !== result.version || this.variant.sha !== result.sha
+    let commitInfo: GitCommitInfo | undefined
+
+    if (needsUpdate) {
+      const verStr = `${green(this.variant.version || 'N/A')} → ${green(result.version)}`
+      const shaStr = `${green(this.variant.sha || 'N/A')} → ${green(result.sha)}`
+      this.logger.debug(`🎉 Needs update, version: ${verStr}, sha: ${shaStr}`)
+
+      commitInfo = await getCommitInfo()
+    }
+
+    const checkResult: CheckVariantResult = {
+      ...result,
+      commitInfo,
+      needsUpdate,
+      variantName: this.name,
+      context: this.context,
+      variant: this.variant,
+    }
+
+    this.logger.debug('Check successful!')
+    return checkResult
   }
 
   /**
@@ -213,6 +227,91 @@ export class VariantContext {
     this.logger.debug(`Tag Result: ${green(cleanTag)}, sha: ${green(tagSha)}`)
 
     return result
+  }
+
+  /**
+   * 通过 GitHub Release 检查版本，不克隆上游仓库
+   */
+  private async checkRelease(oldSha?: string) {
+    const repoParams = this.repoName?.match(/^([^/]+)\/([^/]+)$/)
+    if (!repoParams) {
+      throw new Error(`Release check requires a GitHub.com repository: ${this.repo}`)
+    }
+
+    const [, owner, repo] = repoParams
+    const github = checkVersionConfig.token
+      ? getOctokit(checkVersionConfig.token)
+      : new GitHub()
+    let release
+    try {
+      release = (await github.rest.repos.getLatestRelease({ owner, repo })).data
+    }
+    catch (error) {
+      if (isNotFound(error)) {
+        this.logger.warn(yellow(`No accessible GitHub Latest release found for ${this.repoName}`))
+        return
+      }
+      throw error
+    }
+
+    const tagName = release.tag_name.trim()
+    if (!tagName) {
+      throw new Error(`GitHub Latest release response for ${this.repoName} has no valid tag_name`)
+    }
+
+    let target = (await github.rest.git.getRef({ owner, repo, ref: `tags/${tagName}` })).data.object
+    while (target.type === 'tag') {
+      target = (await github.rest.git.getTag({ owner, repo, tag_sha: target.sha })).data.object
+    }
+    if (target.type !== 'commit') {
+      throw new Error(`GitHub tag tags/${tagName} in ${this.repoName} does not point to a commit`)
+    }
+
+    const result = { version: tagName.replace(/^v/, ''), sha: target.sha }
+    return await this.buildCheckResult(result, () => this.getReleaseCommitInfo(github, owner, repo, result.sha, oldSha))
+  }
+
+  /**
+   * 收集 Release 的提交详情，失败时不影响版本检查
+   */
+  private async getReleaseCommitInfo(
+    github: ReturnType<typeof getOctokit>,
+    owner: string,
+    repo: string,
+    headSha: string,
+    oldSha?: string,
+  ): Promise<GitCommitInfo | undefined> {
+    try {
+      if (oldSha) {
+        const comparison = (await github.rest.repos.compareCommits({ owner, repo, base: oldSha, head: headSha })).data
+        const commits = comparison.commits
+        const files = comparison.files || []
+        const head = commits[commits.length - 1]
+          || (await github.rest.repos.getCommit({ owner, repo, ref: headSha })).data
+
+        return {
+          ...commitDetails(head.commit),
+          changedFiles: files.length,
+          additions: files.reduce((total, file) => total + (file.additions || 0), 0),
+          deletions: files.reduce((total, file) => total + (file.deletions || 0), 0),
+          recentCommits: commits.slice(-10).reverse().map(formatCommitLine),
+        }
+      }
+
+      const commit = (await github.rest.repos.getCommit({ owner, repo, ref: headSha })).data
+      const files = commit.files || []
+      return {
+        ...commitDetails(commit.commit),
+        changedFiles: files.length,
+        additions: commit.stats?.additions ?? 0,
+        deletions: commit.stats?.deletions ?? 0,
+        recentCommits: [formatCommitLine(commit)],
+      }
+    }
+    catch (error) {
+      this.logger.warn(yellow(`Failed to collect GitHub commit info for ${this.repoName}: ${error instanceof Error ? error.message : error}`))
+      return undefined
+    }
   }
 
   /**
@@ -425,4 +524,25 @@ export class VariantContext {
     // 非 GitHub URL 返回原值以保持完整地址标识
     return repo
   }
+}
+
+function commitSubject(message: string) {
+  return message.split('\n')[0].trim()
+}
+
+function commitDetails(commit: { message: string, author: { name?: string, email?: string, date?: string } | null }) {
+  const { author } = commit
+  return {
+    commitMessage: commitSubject(commit.message),
+    commitAuthor: author ? `${author.name ?? ''} <${author.email ?? ''}>` : '',
+    commitDate: author?.date || '',
+  }
+}
+
+function formatCommitLine(commit: { sha: string, commit: { message: string } }) {
+  return `${commit.sha.slice(0, 7)} ${commitSubject(commit.commit.message)}`
+}
+
+function isNotFound(error: unknown) {
+  return typeof error === 'object' && error !== null && 'status' in error && error.status === 404
 }

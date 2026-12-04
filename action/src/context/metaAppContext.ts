@@ -112,7 +112,7 @@ export class MetaAppContext {
     for await (const [variantName, variant] of Object.entries(variants)) {
       const resolvedVariant = resolvedMeta.variants[variantName]
       const isManual = ['manual'].includes(variant.checkver.type)
-      const cord1 = ['version', 'tag', 'sha'].includes(variant.checkver.type) && (!variant?.version || !variant?.sha)
+      const cord1 = ['version', 'tag', 'sha', 'release'].includes(variant.checkver.type) && (!variant?.version || !variant?.sha)
       const cord2 = isManual && (isAct ? !variant?.version : (!variant?.version || !variant?.sha))
 
       if (cord1 || cord2) {

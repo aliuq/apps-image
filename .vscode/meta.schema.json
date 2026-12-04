@@ -94,7 +94,7 @@
       "properties": {
         "type": {
           "type": "string",
-          "enum": ["version", "sha", "tag", "manual", "registry"],
+          "enum": ["version", "sha", "tag", "release", "manual", "registry"],
           "description": "版本检查类型"
         },
         "repo": {
@@ -150,6 +150,18 @@
         {
           "if": { "properties": { "type": { "const": "tag" } } },
           "then": { "required": ["repo"] }
+        },
+        {
+          "if": { "properties": { "type": { "const": "release" } } },
+          "then": {
+            "required": ["repo"],
+            "properties": {
+              "repo": {
+                "type": "string",
+                "pattern": "^(https://github\\.com/[^/]+/[^/]+|[^/]+/[^/]+)$"
+              }
+            }
+          }
         }
       ]
     },

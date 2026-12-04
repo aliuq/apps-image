@@ -114,7 +114,9 @@ export class CheckAppContext {
         // 仅修改 meta.json 的版本信息
         if (!meta.variants[name].version || !meta.variants[name].sha) {
           // 1. 如果没有，需要重新调整顺序
-          meta.variants[name] = { version: result.version, sha: result.sha, ...meta.variants[name] }
+          // 2. 先剔除旧的 version 和 sha，避免旧值覆盖本次检查结果
+          const { version, sha, ...rest } = meta.variants[name]
+          meta.variants[name] = { version: result.version, sha: result.sha, ...rest }
         }
         else {
           meta.variants[name].version = result.version

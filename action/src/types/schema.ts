@@ -10,7 +10,7 @@
 export type ImageType = 'app' | 'base' | 'sync'
 
 /** 版本检查类型 */
-export type CheckVersionType = 'version' | 'sha' | 'tag' | 'manual' | 'registry'
+export type CheckVersionType = 'version' | 'sha' | 'tag' | 'release' | 'manual' | 'registry'
 
 /** 检查频率 */
 export type CheckFrequency = 'always' | 'daily' | 'weekly' | 'manual'
