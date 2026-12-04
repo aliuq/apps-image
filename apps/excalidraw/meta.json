@@ -21,8 +21,8 @@
       }
     },
     "dev": {
-      "version": "6515c7d",
-      "sha": "6515c7d22aae3a65a3d2906e35896a0e7ad61672",
+      "version": "4372494",
+      "sha": "4372494df0805507ec302026cdc69ae76b9304dc",
       "checkver": {
         "type": "sha",
         "repo": "excalidraw/excalidraw"
