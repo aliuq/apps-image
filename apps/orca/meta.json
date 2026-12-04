@@ -10,7 +10,7 @@
       "version": "1.4.290",
       "sha": "5c2e28d1e17ae3f61c89ba78c667e685485e3dab",
       "checkver": {
-        "type": "tag",
+        "type": "release",
         "repo": "stablyai/orca",
         "tagPattern": "^v\\d+\\.\\d+\\.\\d+$"
       }
