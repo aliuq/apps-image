@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-05T22:01:57.000Z",
+  "generated": "2026-12-06T13:26:47.000Z",
   "total": 26,
   "apps": [
     {
@@ -41,8 +41,8 @@
           "enabled": true
         },
         "dev": {
-          "version": "597a2c8",
-          "sha": "597a2c8fcbfba4f99d3a4d3b0758c663eb18657c",
+          "version": "d9c9e1c",
+          "sha": "d9c9e1cedb295af1f2357394464c486fd66be23f",
           "checkver": {
             "type": "sha",
             "repo": "excalidraw/excalidraw",
@@ -77,7 +77,7 @@
       "category": "app",
       "readmePath": "apps/excalidraw",
       "hasReadme": false,
-      "updatedAt": "2026-12-05T22:01:57.000Z"
+      "updatedAt": "2026-12-06T13:26:47.000Z"
     },
     {
       "name": "orca",
