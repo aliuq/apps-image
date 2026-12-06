@@ -2,7 +2,7 @@
 
 set -euxo pipefail
 
-VERSION="d9c9e1c"
+VERSION="4ad1c82"
 
 # Clone the repository
 mkdir -p app && cd app
