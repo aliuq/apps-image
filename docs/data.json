@@ -1,38 +1,7 @@
 {
-  "generated": "2026-12-06T21:45:37.000Z",
+  "generated": "2026-12-07T15:01:58.000Z",
   "total": 26,
   "apps": [
-    {
-      "name": "orca",
-      "type": "app",
-      "title": "Orca",
-      "slogan": "Bots inside your agent IDE.",
-      "description": "Run a fleet of coding agents across desktop, mobile, and remote workspaces.",
-      "license": "MIT",
-      "variants": {
-        "latest": {
-          "version": "1.4.293",
-          "sha": "6cdee05942b072f25d650a1135a96c46f7d40579",
-          "checkver": {
-            "type": "release",
-            "repo": "stablyai/orca",
-            "tagPattern": "^v\\d+\\.\\d+\\.\\d+$",
-            "branch": "main",
-            "processFiles": [
-              "Dockerfile"
-            ]
-          },
-          "enabled": true
-        }
-      },
-      "context": "apps/orca",
-      "readme": "README.md",
-      "skip": false,
-      "category": "app",
-      "readmePath": "apps/orca",
-      "hasReadme": true,
-      "updatedAt": "2026-12-06T21:45:37.000Z"
-    },
     {
       "name": "excalidraw",
       "type": "app",
@@ -72,8 +41,8 @@
           "enabled": true
         },
         "dev": {
-          "version": "4ad1c82",
-          "sha": "4ad1c828a43f06a0526ac9c72d8a07031bce9891",
+          "version": "b368c3b",
+          "sha": "b368c3bb37b29b7dcd583c6daf4e186eb3cb6053",
           "checkver": {
             "type": "sha",
             "repo": "excalidraw/excalidraw",
@@ -108,7 +77,38 @@
       "category": "app",
       "readmePath": "apps/excalidraw",
       "hasReadme": false,
-      "updatedAt": "2026-12-06T21:45:33.000Z"
+      "updatedAt": "2026-12-07T15:01:58.000Z"
+    },
+    {
+      "name": "orca",
+      "type": "app",
+      "title": "Orca",
+      "slogan": "Bots inside your agent IDE.",
+      "description": "Run a fleet of coding agents across desktop, mobile, and remote workspaces.",
+      "license": "MIT",
+      "variants": {
+        "latest": {
+          "version": "1.4.293",
+          "sha": "6cdee05942b072f25d650a1135a96c46f7d40579",
+          "checkver": {
+            "type": "release",
+            "repo": "stablyai/orca",
+            "tagPattern": "^v\\d+\\.\\d+\\.\\d+$",
+            "branch": "main",
+            "processFiles": [
+              "Dockerfile"
+            ]
+          },
+          "enabled": true
+        }
+      },
+      "context": "apps/orca",
+      "readme": "README.md",
+      "skip": false,
+      "category": "app",
+      "readmePath": "apps/orca",
+      "hasReadme": true,
+      "updatedAt": "2026-12-06T21:45:37.000Z"
     },
     {
       "name": "lsky",
