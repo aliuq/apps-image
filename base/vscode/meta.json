@@ -5,8 +5,8 @@
   "license": "MIT",
   "variants": {
     "latest": {
-      "version": "1.149.1",
-      "sha": "b26542a094470aaf60ce086474e7ff20588b3d0f",
+      "version": "1.150.0",
+      "sha": "c1c08d4bc39acf595a956a93846b9cd257d466af",
       "checkver": {
         "type": "tag",
         "repo": "microsoft/vscode",
@@ -20,8 +20,8 @@
       }
     },
     "stable": {
-      "version": "1.149.1",
-      "sha": "b26542a094470aaf60ce086474e7ff20588b3d0f",
+      "version": "1.150.0",
+      "sha": "c1c08d4bc39acf595a956a93846b9cd257d466af",
       "checkver": {
         "type": "tag",
         "repo": "microsoft/vscode",
