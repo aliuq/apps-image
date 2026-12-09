@@ -1,7 +1,37 @@
 {
-  "generated": "2026-12-08T18:00:04.000Z",
+  "generated": "2026-12-09T03:39:50.000Z",
   "total": 26,
   "apps": [
+    {
+      "name": "icones",
+      "type": "app",
+      "title": "Icones",
+      "slogan": "开源图标浏览器，搜索浏览 150,000+ 图标",
+      "description": "Icon Explorer with Instant searching, powered by Iconify",
+      "license": "MIT",
+      "variants": {
+        "latest": {
+          "version": "80b1ddc",
+          "sha": "80b1ddcfef9cae3aa0a5b43da9f0817e2138637f",
+          "checkver": {
+            "type": "sha",
+            "repo": "https://github.com/antfu-collective/icones",
+            "branch": "main",
+            "processFiles": [
+              "Dockerfile"
+            ]
+          },
+          "enabled": true
+        }
+      },
+      "context": "apps/icones",
+      "readme": "README.md",
+      "skip": false,
+      "category": "app",
+      "readmePath": "apps/icones",
+      "hasReadme": true,
+      "updatedAt": "2026-12-09T03:39:50.000Z"
+    },
     {
       "name": "orca",
       "type": "app",
@@ -426,36 +456,6 @@
       "readmePath": "base/alpine",
       "hasReadme": false,
       "updatedAt": "2026-11-30T08:53:09.000Z"
-    },
-    {
-      "name": "icones",
-      "type": "app",
-      "title": "Icones",
-      "slogan": "开源图标浏览器，搜索浏览 150,000+ 图标",
-      "description": "Icon Explorer with Instant searching, powered by Iconify",
-      "license": "MIT",
-      "variants": {
-        "latest": {
-          "version": "0fa27af",
-          "sha": "0fa27af2c1c683fce0a762d81e398f80b54e1448",
-          "checkver": {
-            "type": "sha",
-            "repo": "https://github.com/antfu-collective/icones",
-            "branch": "main",
-            "processFiles": [
-              "Dockerfile"
-            ]
-          },
-          "enabled": true
-        }
-      },
-      "context": "apps/icones",
-      "readme": "README.md",
-      "skip": false,
-      "category": "app",
-      "readmePath": "apps/icones",
-      "hasReadme": true,
-      "updatedAt": "2026-11-30T02:03:21.000Z"
     },
     {
       "name": "memogram",
