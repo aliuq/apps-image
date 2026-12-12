@@ -34,36 +34,6 @@
       "updatedAt": "2026-12-12T09:36:48.000Z"
     },
     {
-      "name": "icones",
-      "type": "app",
-      "title": "Icones",
-      "slogan": "开源图标浏览器，搜索浏览 150,000+ 图标",
-      "description": "Icon Explorer with Instant searching, powered by Iconify",
-      "license": "MIT",
-      "variants": {
-        "latest": {
-          "version": "e8b08eb",
-          "sha": "e8b08eb54c08e1e9b13e886144ace3a3b6962608",
-          "checkver": {
-            "type": "sha",
-            "repo": "https://github.com/antfu-collective/icones",
-            "branch": "main",
-            "processFiles": [
-              "Dockerfile"
-            ]
-          },
-          "enabled": true
-        }
-      },
-      "context": "apps/icones",
-      "readme": "README.md",
-      "skip": false,
-      "category": "app",
-      "readmePath": "apps/icones",
-      "hasReadme": true,
-      "updatedAt": "2026-12-11T18:04:20.000Z"
-    },
-    {
       "name": "excalidraw",
       "type": "app",
       "title": "Excalidraw",
@@ -102,8 +72,8 @@
           "enabled": true
         },
         "dev": {
-          "version": "fc04686",
-          "sha": "fc0468688ea26a03a07a5931c2c93015a11635d1",
+          "version": "0d9da45",
+          "sha": "0d9da45cd4662f75a024acaf31d35f4384b1df40",
           "checkver": {
             "type": "sha",
             "repo": "excalidraw/excalidraw",
@@ -138,7 +108,37 @@
       "category": "app",
       "readmePath": "apps/excalidraw",
       "hasReadme": false,
-      "updatedAt": "2026-12-11T18:04:15.000Z"
+      "updatedAt": "2026-12-12T09:36:44.000Z"
+    },
+    {
+      "name": "icones",
+      "type": "app",
+      "title": "Icones",
+      "slogan": "开源图标浏览器，搜索浏览 150,000+ 图标",
+      "description": "Icon Explorer with Instant searching, powered by Iconify",
+      "license": "MIT",
+      "variants": {
+        "latest": {
+          "version": "e8b08eb",
+          "sha": "e8b08eb54c08e1e9b13e886144ace3a3b6962608",
+          "checkver": {
+            "type": "sha",
+            "repo": "https://github.com/antfu-collective/icones",
+            "branch": "main",
+            "processFiles": [
+              "Dockerfile"
+            ]
+          },
+          "enabled": true
+        }
+      },
+      "context": "apps/icones",
+      "readme": "README.md",
+      "skip": false,
+      "category": "app",
+      "readmePath": "apps/icones",
+      "hasReadme": true,
+      "updatedAt": "2026-12-11T18:04:20.000Z"
     },
     {
       "name": "vscode",
