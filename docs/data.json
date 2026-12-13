@@ -1,38 +1,7 @@
 {
-  "generated": "2026-12-12T09:36:48.000Z",
+  "generated": "2026-12-13T02:08:30.000Z",
   "total": 26,
   "apps": [
-    {
-      "name": "orca",
-      "type": "app",
-      "title": "Orca",
-      "slogan": "Bots inside your agent IDE.",
-      "description": "Run a fleet of coding agents across desktop, mobile, and remote workspaces.",
-      "license": "MIT",
-      "variants": {
-        "latest": {
-          "version": "1.4.307",
-          "sha": "97a29f12b9681a51373a07b86b1cd1a4dea30b1b",
-          "checkver": {
-            "type": "release",
-            "repo": "stablyai/orca",
-            "tagPattern": "^v\\d+\\.\\d+\\.\\d+$",
-            "branch": "main",
-            "processFiles": [
-              "Dockerfile"
-            ]
-          },
-          "enabled": true
-        }
-      },
-      "context": "apps/orca",
-      "readme": "README.md",
-      "skip": false,
-      "category": "app",
-      "readmePath": "apps/orca",
-      "hasReadme": true,
-      "updatedAt": "2026-12-12T09:36:48.000Z"
-    },
     {
       "name": "excalidraw",
       "type": "app",
@@ -72,8 +41,8 @@
           "enabled": true
         },
         "dev": {
-          "version": "0d9da45",
-          "sha": "0d9da45cd4662f75a024acaf31d35f4384b1df40",
+          "version": "a0351b8",
+          "sha": "a0351b808cc3c41286da8f0f0cc5e746dc7cccca",
           "checkver": {
             "type": "sha",
             "repo": "excalidraw/excalidraw",
@@ -108,7 +77,38 @@
       "category": "app",
       "readmePath": "apps/excalidraw",
       "hasReadme": false,
-      "updatedAt": "2026-12-12T09:36:44.000Z"
+      "updatedAt": "2026-12-13T02:08:30.000Z"
+    },
+    {
+      "name": "orca",
+      "type": "app",
+      "title": "Orca",
+      "slogan": "Bots inside your agent IDE.",
+      "description": "Run a fleet of coding agents across desktop, mobile, and remote workspaces.",
+      "license": "MIT",
+      "variants": {
+        "latest": {
+          "version": "1.4.307",
+          "sha": "97a29f12b9681a51373a07b86b1cd1a4dea30b1b",
+          "checkver": {
+            "type": "release",
+            "repo": "stablyai/orca",
+            "tagPattern": "^v\\d+\\.\\d+\\.\\d+$",
+            "branch": "main",
+            "processFiles": [
+              "Dockerfile"
+            ]
+          },
+          "enabled": true
+        }
+      },
+      "context": "apps/orca",
+      "readme": "README.md",
+      "skip": false,
+      "category": "app",
+      "readmePath": "apps/orca",
+      "hasReadme": true,
+      "updatedAt": "2026-12-12T09:36:48.000Z"
     },
     {
       "name": "icones",
