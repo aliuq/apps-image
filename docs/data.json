@@ -1,7 +1,37 @@
 {
-  "generated": "2026-12-16T15:22:49.000Z",
+  "generated": "2026-12-16T15:22:56.000Z",
   "total": 26,
   "apps": [
+    {
+      "name": "posewear",
+      "type": "app",
+      "title": "衣姿 PoseWear",
+      "slogan": "姿势、服装、人像参考图库，附中英文提示词，可在浏览器里 AI 试穿",
+      "description": "PoseWear 是一个纯静态参考图站点：姿势、深度姿势、服装、动画服装、人像、发型、表情、历代服饰、场景、光影、道具和家具图库，附中英文提示词，可在浏览器中用自备 API Key 进行 AI 试穿",
+      "license": "MIT",
+      "variants": {
+        "latest": {
+          "version": "d82bc80",
+          "sha": "d82bc805f39209365f413d3c11959e8dd1a49f63",
+          "checkver": {
+            "type": "sha",
+            "repo": "https://github.com/atuizz/posewear",
+            "branch": "main",
+            "processFiles": [
+              "Dockerfile"
+            ]
+          },
+          "enabled": true
+        }
+      },
+      "context": "apps/posewear",
+      "readme": "README.md",
+      "skip": false,
+      "category": "app",
+      "readmePath": "apps/posewear",
+      "hasReadme": true,
+      "updatedAt": "2026-12-16T15:22:56.000Z"
+    },
     {
       "name": "orca",
       "type": "app",
@@ -293,36 +323,6 @@
       "readmePath": "apps/lsky",
       "hasReadme": true,
       "updatedAt": "2026-12-03T18:13:59.000Z"
-    },
-    {
-      "name": "posewear",
-      "type": "app",
-      "title": "衣姿 PoseWear",
-      "slogan": "姿势、服装、人像参考图库，附中英文提示词，可在浏览器里 AI 试穿",
-      "description": "PoseWear 是一个纯静态参考图站点：姿势、深度姿势、服装、动画服装、人像、发型、表情、历代服饰、场景、光影、道具和家具图库，附中英文提示词，可在浏览器中用自备 API Key 进行 AI 试穿",
-      "license": "MIT",
-      "variants": {
-        "latest": {
-          "version": "8dbc881",
-          "sha": "8dbc8815d059f3b42ce196fd757657b23f2cc8a9",
-          "checkver": {
-            "type": "sha",
-            "repo": "https://github.com/atuizz/posewear",
-            "branch": "main",
-            "processFiles": [
-              "Dockerfile"
-            ]
-          },
-          "enabled": true
-        }
-      },
-      "context": "apps/posewear",
-      "readme": "README.md",
-      "skip": false,
-      "category": "app",
-      "readmePath": "apps/posewear",
-      "hasReadme": true,
-      "updatedAt": "2026-12-03T16:53:56.000Z"
     },
     {
       "name": "dashboard-icons",
