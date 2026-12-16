@@ -7,8 +7,8 @@
   "license": "MIT",
   "variants": {
     "latest": {
-      "version": "8dbc881",
-      "sha": "8dbc8815d059f3b42ce196fd757657b23f2cc8a9",
+      "version": "d82bc80",
+      "sha": "d82bc805f39209365f413d3c11959e8dd1a49f63",
       "checkver": {
         "type": "sha",
         "repo": "https://github.com/atuizz/posewear"
