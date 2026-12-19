@@ -1,0 +1,56 @@
+name: Test image before publishing
+description: Load a single platform and run the variant's smoke test
+inputs:
+  context:
+    description: Application directory
+    required: true
+  file:
+    description: Dockerfile path relative to the repository
+    required: true
+  platform:
+    description: Target platform to load into Docker
+    required: true
+  script:
+    description: Test script relative to the application directory
+    required: true
+  labels:
+    description: Build labels used for publication
+    required: true
+  cache-from:
+    description: BuildKit cache import
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Choose a temporary image tag
+      id: image
+      shell: bash
+      run: echo "tag=apps-image-test:$(cat /proc/sys/kernel/random/uuid)" >> "$GITHUB_OUTPUT"
+
+    - name: Load test image
+      uses: docker/build-push-action@v7
+      with:
+        context: ${{ inputs.context }}
+        file: ${{ inputs.file }}
+        platforms: ${{ inputs.platform }}
+        labels: ${{ inputs.labels }}
+        cache-from: ${{ inputs.cache-from }}
+        tags: ${{ steps.image.outputs.tag }}
+        load: true
+        push: false
+
+    - name: Run smoke test
+      shell: bash
+      working-directory: ${{ inputs.context }}
+      env:
+        SCRIPT: ${{ inputs.script }}
+        IMAGE: ${{ steps.image.outputs.tag }}
+      run: bash "./$SCRIPT" "$IMAGE"
+
+    - name: Remove test image
+      if: always() && steps.image.outputs.tag
+      shell: bash
+      env:
+        IMAGE: ${{ steps.image.outputs.tag }}
+      run: docker image rm "$IMAGE" || true

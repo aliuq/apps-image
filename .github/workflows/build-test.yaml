@@ -126,6 +126,17 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Test image before publishing
+        if: inputs.build && matrix.testScript
+        uses: ./action/test-image
+        with:
+          context: ${{ matrix.build.context }}
+          file: ${{ matrix.build.file }}
+          platform: ${{ matrix.build.platforms[0] }}
+          script: ${{ matrix.testScript }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=local,src=${{ runner.temp }}/.buildx-cache
+
       - name: Build & Push
         if: inputs.build
         uses: docker/build-push-action@v7
@@ -152,16 +163,6 @@ jobs:
         run: |
           rm -rf ${{ runner.temp }}/.buildx-cache
           mv ${{ runner.temp }}/.buildx-cache-new ${{ runner.temp }}/.buildx-cache
-
-      - name: Push README
-        # if: ${{ matrix.readme.push }}
-        if: false # Disable automatic README push on test environment
-        uses: peter-evans/dockerhub-description@v5
-        with:
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
-          repository: ${{ matrix.readme.repo }}
-          readme-filepath: ${{ matrix.readme.path }}
 
       - name: Pre Notification
         id: pre-notify

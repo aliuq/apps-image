@@ -137,10 +137,21 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Test image before publishing
+        if: matrix.testScript
+        uses: ./action/test-image
+        with:
+          context: ${{ matrix.build.context }}
+          file: ${{ matrix.build.file }}
+          platform: ${{ matrix.build.platforms[0] }}
+          script: ${{ matrix.testScript }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+
       - name: Build & Push
         uses: docker/build-push-action@v7
         env:
-          BUILDX_NO_DEFAULT_OCI_ARTIFACT: "true"
+          BUILDX_NO_DEFAULT_OCI_ARTIFACT: 'true'
         with:
           context: ${{ matrix.build.context }}
           file: ${{ matrix.build.file }}

@@ -416,12 +416,16 @@ export function ensureDockerBuildxAvailable() {
  * @param {boolean}  opts.saveLog      - 是否保存日志
  * @param {string}   [opts.cwd]        - 命令执行目录
  * @param {boolean}  [opts.skipConfirm] - 是否跳过执行确认
+ * @param {{ cmd: string, args: string[] }} [opts.followUp] - 主命令成功后在同一目录执行，共用日志
  * @returns {Promise<void>} 在命令执行完成后返回，无显式返回值。
  */
-export async function confirmAndRun({ task, cmd = 'act', args, label, context, saveLog, cwd, skipConfirm = false }) {
-  const commandText = cwd
+export async function confirmAndRun({ task, cmd = 'act', args, label, context, saveLog, cwd, skipConfirm = false, followUp }) {
+  let commandText = cwd
     ? `cd ${cwd} && ${cmd} ${args.join(' ')}`
     : `${cmd} ${args.join(' ')}`
+
+  if (followUp)
+    commandText += ` && ${followUp.cmd} ${followUp.args.join(' ')}`
 
   note(commandText, t('task.command'))
 
@@ -449,7 +453,9 @@ export async function confirmAndRun({ task, cmd = 'act', args, label, context, s
   log.step(cmd === 'act' ? t('task.workflowExecuting') : t('task.commandExecuting'))
   console.log()
 
-  const exitCode = await exec(cmd, args, logFile, cwd)
+  let exitCode = await exec(cmd, args, logFile, cwd)
+  if (exitCode === 0 && followUp)
+    exitCode = await exec(followUp.cmd, followUp.args, logFile, cwd)
 
   console.log()
   if (exitCode !== 0) {

@@ -6,7 +6,7 @@ import path from 'node:path'
 import process from 'node:process'
 import { cyan, yellow } from 'kolorist'
 import { getCurrentBranch, ghContext, isAct } from '../config.js'
-import { pathExists } from '../file.js'
+import { findTestScript, pathExists, variantScript } from '../file.js'
 import { resolveMetaDefaults } from '../lib/meta-defaults.js'
 import { createLogger } from '../logger.js'
 import { detectRepo, escapeRegex, parseVersionLoose } from '../utils.js'
@@ -182,9 +182,9 @@ export class MetaAppContext {
       // 是否推送 README
       const readmePath = this.getPath('README.md')
       const hasReadme = await pathExists(readmePath)
-      // 是否存在 pre.sh 或 post.sh 脚本
-      const hasPreScript = await pathExists(this.getPath(isLatest ? 'pre.sh' : `pre.${variantName}.sh`))
-      const hasPostScript = await pathExists(this.getPath(isLatest ? 'post.sh' : `post.${variantName}.sh`))
+      // 当前变体的构建和测试脚本
+      const hasPreScript = await pathExists(this.getPath(variantScript('pre', variantName)))
+      const hasPostScript = await pathExists(this.getPath(variantScript('post', variantName)))
 
       matrixData.add({
         name: this.name,
@@ -214,6 +214,7 @@ export class MetaAppContext {
         pushGhcr,
         pushAli,
         hasPreScript,
+        testScript: await findTestScript(this.context, variantName),
         hasPostScript,
       })
     }
