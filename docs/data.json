@@ -119,8 +119,8 @@
       "license": "MIT",
       "variants": {
         "latest": {
-          "version": "d82bc80",
-          "sha": "d82bc805f39209365f413d3c11959e8dd1a49f63",
+          "version": "069d394",
+          "sha": "069d3946634be6a128dcb85970e3f7ee24ea1a7b",
           "checkver": {
             "type": "sha",
             "repo": "https://github.com/atuizz/posewear",
@@ -138,7 +138,7 @@
       "category": "app",
       "readmePath": "apps/posewear",
       "hasReadme": true,
-      "updatedAt": "2026-12-16T15:22:56.000Z"
+      "updatedAt": "2026-12-17T05:13:56.000Z"
     },
     {
       "name": "icones",
