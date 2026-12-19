@@ -1,6 +1,6 @@
 FROM ghcr.io/aliuq/devcontainer:core
 
-ARG ORCA_VERSION="1.4.313"
+ARG ORCA_VERSION="1.4.314"
 
 ENV PATH="/opt/orca-server/bin:$MISE_DATA_DIR/shims:$PATH"
 
@@ -18,8 +18,10 @@ RUN set -eux; \
     sudo tar -xzf "/tmp/${archive}" -C /opt/orca-server --strip-components=1; \
     rm -f "/tmp/${archive}"
 
+# tailscale@latest 按 GitHub release 解析版本，可能指向尚未发布 Linux 压缩包的版本，改用官方稳定版清单中的 Linux 版本
 RUN set -eux; \
-    mise use -g -y tailscale@latest; \
+    tailscale_version=$(curl -fsSL 'https://pkgs.tailscale.com/stable/?mode=json' | jq -er '.TarballsVersion'); \
+    mise use -g -y "tailscale@${tailscale_version}"; \
     zsh -c 'source "$HOME/.zshrc"; omz plugin enable starship';
 
 COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
