@@ -1,38 +1,7 @@
 {
-  "generated": "2026-12-19T16:55:57.000Z",
+  "generated": "2026-12-19T18:41:08.000Z",
   "total": 26,
   "apps": [
-    {
-      "name": "orca",
-      "type": "app",
-      "title": "Orca",
-      "slogan": "Bots inside your agent IDE.",
-      "description": "Run a fleet of coding agents across desktop, mobile, and remote workspaces.",
-      "license": "MIT",
-      "variants": {
-        "latest": {
-          "version": "1.4.315",
-          "sha": "6aa3a2aeef65267dc1e9a6dd6f259c98294621da",
-          "checkver": {
-            "type": "release",
-            "repo": "stablyai/orca",
-            "tagPattern": "^v\\d+\\.\\d+\\.\\d+$",
-            "branch": "main",
-            "processFiles": [
-              "Dockerfile"
-            ]
-          },
-          "enabled": true
-        }
-      },
-      "context": "apps/orca",
-      "readme": "README.md",
-      "skip": false,
-      "category": "app",
-      "readmePath": "apps/orca",
-      "hasReadme": true,
-      "updatedAt": "2026-12-19T16:55:57.000Z"
-    },
     {
       "name": "openclaw",
       "type": "app",
@@ -41,8 +10,8 @@
       "description": "Your own personal AI assistant. Any OS. Any Platform. The lobster way. 🦞",
       "variants": {
         "latest": {
-          "version": "2026.8.2",
-          "sha": "0965053fe6b9341776df147a6934b7485c60b5ca",
+          "version": "2026.12.16",
+          "sha": "012a4574c4f1eb233ebdcdf75fc0b4fcd9786c76",
           "checkver": {
             "type": "tag",
             "repo": "openclaw/openclaw",
@@ -80,8 +49,8 @@
           "enabled": true
         },
         "codebase": {
-          "version": "2026.8.2",
-          "sha": "0965053fe6b9341776df147a6934b7485c60b5ca",
+          "version": "2026.12.16",
+          "sha": "012a4574c4f1eb233ebdcdf75fc0b4fcd9786c76",
           "checkver": {
             "type": "tag",
             "repo": "openclaw/openclaw",
@@ -125,7 +94,38 @@
       "category": "app",
       "readmePath": "apps/openclaw",
       "hasReadme": true,
-      "updatedAt": "2026-12-19T16:46:17.000Z"
+      "updatedAt": "2026-12-19T18:41:08.000Z"
+    },
+    {
+      "name": "orca",
+      "type": "app",
+      "title": "Orca",
+      "slogan": "Bots inside your agent IDE.",
+      "description": "Run a fleet of coding agents across desktop, mobile, and remote workspaces.",
+      "license": "MIT",
+      "variants": {
+        "latest": {
+          "version": "1.4.315",
+          "sha": "6aa3a2aeef65267dc1e9a6dd6f259c98294621da",
+          "checkver": {
+            "type": "release",
+            "repo": "stablyai/orca",
+            "tagPattern": "^v\\d+\\.\\d+\\.\\d+$",
+            "branch": "main",
+            "processFiles": [
+              "Dockerfile"
+            ]
+          },
+          "enabled": true
+        }
+      },
+      "context": "apps/orca",
+      "readme": "README.md",
+      "skip": false,
+      "category": "app",
+      "readmePath": "apps/orca",
+      "hasReadme": true,
+      "updatedAt": "2026-12-19T16:55:57.000Z"
     },
     {
       "name": "vscode",
