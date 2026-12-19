@@ -11,8 +11,11 @@
  */
 
 import { readdirSync } from 'node:fs'
+import { basename } from 'node:path'
 import process from 'node:process'
-import { autocomplete, intro, log, outro, select, text, note } from '@clack/prompts'
+import { autocomplete, intro, log, note, outro, select, text } from '@clack/prompts'
+import { findTestScript } from '../../action/src/file.ts'
+import { getDefaultTag } from '../lib/docker.mjs'
 import { t } from '../lib/i18n.mjs'
 import {
   assertNotCancel,
@@ -57,13 +60,25 @@ function getDockerfileOptions(context) {
     }))
 }
 
-function getDefaultTag(context, dockerfile) {
-  const name = context.split('/').at(-1)
-  if (dockerfile === 'Dockerfile')
-    return `${name}:local`
+function getVariant(dockerfile) {
+  return dockerfile === 'Dockerfile' ? 'latest' : dockerfile.slice('Dockerfile.'.length)
+}
 
-  const suffix = dockerfile.replace(/^Dockerfile\./, '')
-  return `${name}:local-${suffix}`
+async function runBuild(options) {
+  // Resolve the hook again when replaying builds saved before tests existed.
+  const { args, context } = options
+  const dockerfile = args.find((_, i) => args[i - 1] === '-f') || 'Dockerfile'
+  const tag = args.find((_, i) => args[i - 1] === '-t')
+  const script = await findTestScript(context, getVariant(basename(dockerfile)))
+  if (script && !tag)
+    throw new Error(`Missing image tag for ${context}/${script}`)
+  await confirmAndRun({
+    ...options,
+    followUp: script ? { cmd: 'bash', args: [`./${script}`, tag] } : undefined,
+  })
+  if (tag)
+    note(`docker run --rm --name ${basename(context)} ${tag}`, 'Next step')
+  outro(t('task.done'))
 }
 
 async function main() {
@@ -82,22 +97,16 @@ async function main() {
   if (historyEntry) {
     const context = historyEntry.context || historyEntry.cwd || 'unknown'
 
-    await confirmAndRun({
+    await runBuild({
       task: TASK_NAME,
       cmd: historyEntry.cmd,
       args: historyEntry.args,
       label: historyEntry.label,
       context,
-      cwd: historyEntry.cwd,
+      cwd: historyEntry.cwd || context,
       saveLog: reuseLatestCount > 0 ? false : await promptSaveLog(),
       skipConfirm: reuseLatestCount > 1,
     })
-    const name = context.split('/').at(-1)
-    const tag = historyEntry.label.match(/tag=([^ ]+)/)?.[1]
-    if (tag) {
-      note(`docker run --rm --name ${name} ${tag}`, 'Next step')
-    }
-    outro(t('task.done'))
     return
   }
 
@@ -121,7 +130,7 @@ async function main() {
 
   const tag = assertNotCancel(await text({
     message: t('build.docker.tag'),
-    initialValue: getDefaultTag(context, dockerfile),
+    initialValue: getDefaultTag(context, getVariant(dockerfile)),
     placeholder: t('build.docker.tagPlaceholder'),
     validate: value => value?.trim() ? undefined : t('build.docker.tagRequired'),
   }))
@@ -148,7 +157,7 @@ async function main() {
   const progressLabel = plainProgress ? 'plain' : 'auto'
   const label = `context=${context} file=${dockerfile} tag=${trimmedTag} progress=${progressLabel}`
 
-  await confirmAndRun({
+  await runBuild({
     task: TASK_NAME,
     cmd: 'docker',
     args,
@@ -157,11 +166,6 @@ async function main() {
     cwd: context,
     saveLog,
   })
-
-  const name = context.split('/').at(-1)
-  note(`docker run --rm --name ${name} ${trimmedTag}`, 'docker run')
-
-  outro(t('task.done'))
 }
 
 main().catch((err) => {

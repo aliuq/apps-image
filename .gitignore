@@ -1,6 +1,6 @@
 .history
 *.log
-test.sh
+/test.sh
 node_modules
 .pnpm-store
 .env

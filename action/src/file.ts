@@ -18,6 +18,21 @@ export async function pathExists(path: string) {
 }
 
 /**
+ * 变体脚本文件名，latest 使用 `<prefix>.sh`，其它变体使用 `<prefix>.<variant>.sh`
+ */
+export function variantScript(prefix: 'pre' | 'post' | 'test', variant: string) {
+  return variant === 'latest' ? `${prefix}.sh` : `${prefix}.${variant}.sh`
+}
+
+/**
+ * 查找变体的冒烟测试脚本，存在时返回相对应用目录的文件名
+ */
+export async function findTestScript(context: string, variant: string) {
+  const script = variantScript('test', variant)
+  return await pathExists(path.join(context, script)) ? script : undefined
+}
+
+/**
  * 安全地创建目录
  */
 export async function ensureDir(dirPath: string): Promise<void> {

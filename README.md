@@ -92,8 +92,13 @@ mise run build:docker
 # Force plain progress output without waiting for the prompt
 mise run build:docker --plain-progress
 
+# Test existing images without rebuilding
+mise run build:test apps/openclaw
+mise run build:test apps/openclaw codebase
+mise run build:test apps/openclaw --image openclaw:custom
+
 # Example generated command
-cd apps/openclaw && docker buildx build --progress=plain -f ./Dockerfile.codebase -t openclaw:local-codebase --load .
+cd apps/openclaw && docker buildx build --progress=plain -f ./Dockerfile.codebase -t openclaw:local-codebase --load . && bash ./test.codebase.sh openclaw:local-codebase
 ```
 
 ## Add New Application
@@ -238,6 +243,29 @@ CMD ["node", "server.js"]
 - `{{fullSha}}` - Full commit SHA (40 characters)
 - `{version}` - Alternative syntax
 - `$version$` - Alternative syntax
+
+### 6. Image Smoke Tests (Optional)
+
+Add a Bash script next to the Dockerfile. The build runs it from the application directory with the local image tag as `$1`.
+
+| Variant | Dockerfile | Test script | Default local tag |
+| --- | --- | --- | --- |
+| `latest` | `Dockerfile` | `test.sh` | `your-app:local` |
+| `dev` | `Dockerfile.dev` | `test.dev.sh` | `your-app:local-dev` |
+
+For a CLI image, a test can be as simple as running its version command.
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+docker run --rm --pull=never --network none "$1" --version
+```
+
+For services, [OpenClaw's test](apps/openclaw/test.sh) checks both liveness and readiness, limits the wait, and removes the container on exit. To share a test across variants, use `exec bash ./test.sh "$@"` in the variant script.
+
+- `mise run build:docker` tests the freshly loaded image, including when replaying a saved build. A missing script skips the test. An explicit `mise run build:test` fails if the script is missing.
+- GitHub Actions and `mise run build:workflow` use the variant from the build matrix. They load the first configured platform (normally `linux/amd64`) under a temporary tag. A nonzero exit stops that variant before the multi-platform build and push. The remaining platforms use the normal build process without a runtime test.
+- The local workflow keeps publishing disabled. Setting `build=false` skips both the build and smoke test.
 
 ## Related Projects
 
