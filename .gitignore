@@ -15,3 +15,5 @@ apps/**/private
 .*/skills
 
 __pycache__
+
+notes
