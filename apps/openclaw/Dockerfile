@@ -8,12 +8,13 @@ RUN if id "ubuntu" &>/dev/null; then \
         echo "User 'ubuntu' does not exist"; \
     fi;
 
-ARG OPENCLAW_VERSION="2026.8.2"
+ARG OPENCLAW_VERSION="2026.12.16"
 ARG USERNAME=openclaw
 ARG USER_UID=1009
 ARG USER_GID=1009
 
 ENV TERM=xterm-256color \
+    OPENCLAW_IMAGE_VERSION=$OPENCLAW_VERSION \
     LANG=C.UTF-8 \
     LC_ALL=C.UTF-8 \
     HOME=/home/$USERNAME \
@@ -99,6 +100,20 @@ RUN set -eux; \
         uv tool install --no-cache $pkg; \
     done && \
     uv cache clean
+
+# OpenClaw 2026.9.5 is the only release that imports state from 2026.8.2 and earlier.
+# Archive it so the entrypoint can migrate such state before starting the current release
+ARG OPENCLAW_BRIDGE_VERSION="2026.9.5"
+RUN set -eux; \
+    bridge_dir=$(mktemp -d) && \
+    cd "$bridge_dir" && \
+    echo '{"private":true}' > package.json && \
+    bun add openclaw@${OPENCLAW_BRIDGE_VERSION} && \
+    bun pm trust openclaw && \
+    mkdir -p "$HOME/.local/share/openclaw-bridge" && \
+    tar -czf "$HOME/.local/share/openclaw-bridge/openclaw-${OPENCLAW_BRIDGE_VERSION}.tar.gz" node_modules && \
+    bun pm cache rm && \
+    cd / && rm -rf "$bridge_dir"
 
 # OpenClaw
 RUN set -eux; \

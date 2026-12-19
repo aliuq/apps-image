@@ -115,6 +115,8 @@ docker-compose up -d
 | `OPENCLAW_GATEWAY_TOKEN` | 自动生成 | 固定 Gateway Token；未设置时会在容器启动时随机生成 |
 | `ALLOWED_ORIGINS` | `http://localhost:18789`,`http://127.0.0.1:18789` | Control UI 允许的来源 |
 | `STARSHIP_CONFIG` | - | 可选，自定义容器内 shell 的 Starship 配置，支持 URL 或文件路径 |
+| `OPENCLAW_UPGRADE_BACKUP` | `true` | 镜像版本变化时，是否在运行 doctor 前备份数据目录 |
+| `OPENCLAW_SKIP_BRIDGE_CHECK` | `false` | 设为 `true` 时跳过 `2026.9.5` 中转迁移，适用于数据来自官方安装等无法识别版本的情况 |
 
 从镜像版本 `2026.8.2` 起，以下四个环境变量不再生效，升级时可从部署配置中删除
 
@@ -156,6 +158,34 @@ docker run -d \
 1. `OC_*` 变量**只会在创建配置文件时生效**
 2. 如果 `openclaw.json` 已经存在，后续重启容器不会重新覆盖
 3. 如果你想重新根据环境变量生成配置，请先删除已有的 `openclaw.json`，或者直接进入容器手动修改该文件
+
+## 升级
+
+### 自动迁移
+
+从镜像版本 `2026.12.16` 起，入口脚本会把当前 OpenClaw 版本写入数据目录的 `.image-version` 文件。旧镜像没有这个文件，入口脚本会改为读取 `openclaw.json` 中的 `meta.lastTouchedVersion`，两者都没有时视为 `2026.8.2` 及更早版本的数据
+
+`openclaw.json` 已存在且版本发生变化时，入口脚本会按以下顺序处理，升级时只需要更换镜像版本并重新创建容器
+
+1. 将整个数据目录打包到 `.image-backups/openclaw-<旧版本>-to-<新版本>-<时间>.tar.gz`
+2. 数据来自 `2026.8.2` 及更早版本时，先用镜像内置的 OpenClaw `2026.9.5` 运行一次 `doctor --fix --force`
+3. 运行当前版本的 `openclaw doctor --fix --force` 迁移配置和状态
+4. doctor 成功后更新 `.image-version`，失败时只输出警告，下次启动会重新执行
+
+第 2 步是因为官方说明只有 `2026.9.5` 能导入 `2026.8.2` 及更早版本的任务、流程、插件和频道状态，之后的版本已经移除这部分迁移逻辑，详见[官方升级文档](https://docs.openclaw.ai/install/updating)。这一步会临时解压约 600MB 文件，只在首次升级时多花几十秒，完成后自动删除。如果这一步失败，容器会退出且不会继续运行新版本，修复日志中的错误后重启即可
+
+备份不会自动清理，确认升级正常后可手动删除。数据目录很大时可以设置 `OPENCLAW_UPGRADE_BACKUP=false` 跳过备份，但请自行备份。这一流程只在 `RUN_MODE` 为 `gateway` 或 `cli` 时执行
+
+OpenClaw 不支持降级后撤销 doctor 的迁移，需要回退时请先停止容器，用备份恢复数据目录，再启动旧版本镜像
+
+### 从 2026.8.2 升级的注意事项
+
+以下变更不在 doctor 的自动迁移范围内，升级前请检查
+
+- `2026.9.7` 移除了 Tasks、TaskFlow 及其 Webhook，以及旧的 `tool_search_code`
+- `2026.11.8` 起，Gateway 运行时 `openclaw infer model run --local` 会直接报错，脚本和定时任务需要去掉 `--local`
+- `2026.12.9` 移除了旧的会话压缩配置，自定义过 compaction 或插件时请对照[插件 SDK 迁移指南](https://docs.openclaw.ai/plugins/sdk-migration)调整
+- 如果 doctor 提示存在旧的同文件内存索引，请按官方文档用 `2026.9.7` 迁移该索引
 
 ## 使用方法
 
