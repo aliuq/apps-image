@@ -45,14 +45,8 @@ RUN groupadd --gid $USER_GID $USERNAME && \
 
 RUN set -eux; \
     # mise
-    export MISE_INSTALL_PATH=/usr/local/bin/mise && curl -sL https://mise.run | sh && \
-    # ffmpeg
-    wget https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz && \
-    tar xf ffmpeg-release-amd64-static.tar.xz && \
-    cd ffmpeg-*-static && \
-    cp ffmpeg ffprobe /usr/local/bin/ && \
-    cd .. && \
-    rm -rf ffmpeg-*
+    export MISE_INSTALL_PATH=/usr/local/bin/mise; \
+    curl -sL https://mise.run | sh
 
 USER $USERNAME
 WORKDIR $HOME/.openclaw
@@ -82,7 +76,7 @@ RUN set -eux; \
 
 # For agent
 RUN set -eux; \
-    mise use -g -y usage bun@1.3.13 node@lts yarn@1 pnpm python@3 pipx uv rg && \
+    mise use -g -y usage bun@1.3.13 node@lts yarn@1 pnpm python@3 pipx uv rg conda:ffmpeg && \
     mise cache clear
 
 # Python tools

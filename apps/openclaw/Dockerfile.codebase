@@ -9,12 +9,8 @@ WORKDIR /root/.openclaw
 
 # ffmpeg
 RUN set -eux; \
-    wget https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz && \
-    tar xf ffmpeg-release-amd64-static.tar.xz && \
-    cd ffmpeg-*-static && \
-    cp ffmpeg ffprobe /usr/local/bin/ && \
-    cd .. && \
-    rm -rf ffmpeg-*
+    mise use -g -y conda:ffmpeg && \
+    mise cache clear
 
 # Python tools
 RUN set -eux; \
