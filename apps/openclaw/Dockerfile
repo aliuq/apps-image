@@ -32,6 +32,7 @@ RUN apt-get update && \
         tar \
         xz-utils \
         ca-certificates \
+        libatomic1 \
         zsh \
         vim && \
     apt-get clean && rm -rf /var/lib/apt/lists/*
