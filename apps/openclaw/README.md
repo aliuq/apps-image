@@ -36,13 +36,6 @@ docker run -d \
  -v ./data:/home/openclaw/.openclaw \
  -e OPENCLAW_GATEWAY_TOKEN=change-me \
  aliuq/openclaw:latest
-
-# 本地调试：关闭设备配对认证，方便快速进入 Control UI
-docker run --rm \
- --name openclaw \
- -p 18789:18789 \
- -e DISABLE_DEVICE_AUTH=true \
- aliuq/openclaw:latest
 ```
 
 首次启动时，镜像会在日志中输出 Gateway Token；如果你没有显式传入 `OPENCLAW_GATEWAY_TOKEN`，每次重新创建容器时都可能生成新的 token
@@ -121,15 +114,18 @@ docker-compose up -d
 | `OPENCLAW_GATEWAY_PORT` | `18789` | Gateway 监听端口 |
 | `OPENCLAW_GATEWAY_TOKEN` | 自动生成 | 固定 Gateway Token；未设置时会在容器启动时随机生成 |
 | `ALLOWED_ORIGINS` | `http://localhost:18789`,`http://127.0.0.1:18789` | Control UI 允许的来源 |
-| `INSECURE_AUTH` | `false` | 是否允许不安全的 Control UI 鉴权方式 |
-| `DISABLE_DEVICE_AUTH` | `false` | 是否关闭设备配对认证，仅建议本地调试时使用 |
 | `STARSHIP_CONFIG` | - | 可选，自定义容器内 shell 的 Starship 配置，支持 URL 或文件路径 |
+
+从镜像版本 `2026.8.2` 起，以下四个环境变量不再生效，升级时可从部署配置中删除
+
+- `INSECURE_AUTH` 和 `OC_GATEWAY__CONTROL_UI__ALLOW_INSECURE_AUTH`
+- `DISABLE_DEVICE_AUTH` 和 `OC_GATEWAY__CONTROL_UI__DANGEROUSLY_DISABLE_DEVICE_AUTH`
 
 ### `OC_*` 配置写入规则
 
 > `OC_*` 存在的目的仅仅只是为了**第一次**启动时用户能够进入 Gateway UI
 
-镜像入口脚本会在首次启动时检查是否存在 `openclaw.json`。如果配置文件不存在，则会把所有以 `OC_` 开头的环境变量转换为 OpenClaw 配置并写入文件
+如果 `openclaw.json` 不存在，入口脚本会将 `OC_*` 环境变量转换为 OpenClaw 配置，忽略 `gateway.controlUi` 下已废弃的 `allowInsecureAuth` 和 `dangerouslyDisableDeviceAuth` 字段，再写入文件
 
 具体可查看文件 [update_config.mjs](apps/openclaw/update_config.mjs)
 
@@ -142,11 +138,7 @@ docker-compose up -d
 - `OC_AGENT__MODEL=anthropic/claude-opus-4-1` 会被转换为 `agent.model=anthropic/claude-opus-4-1`
 - `OC_CHANNELS__TELEGRAM__BOT_TOKEN=123456:example` 会被转换为 `channels.telegram.botToken=123456:example`
 
-此外，还提供了几个特殊的环境变量，仅为了简写：
-
-- `ALLOWED_ORIGINS`
-- `INSECURE_AUTH`
-- `DISABLE_DEVICE_AUTH`
+`ALLOWED_ORIGINS` 是 `OC_GATEWAY__CONTROL_UI__ALLOWED_ORIGINS` 的简写
 
 ```bash
 docker run -d \
@@ -212,16 +204,6 @@ openclaw devices approve <Request ID>
 
 ![device-list](https://raw.githubusercontent.com/aliuq/apps-image/refs/heads/master/apps/openclaw/screenshots/device-approve.png)
 
-### Gateway 启动时提示安全警告
-
-如果你使用了 `DISABLE_DEVICE_AUTH=true`，启动日志中会看到类似下面的提示：
-
-```bash
-[gateway] security warning: dangerous config flags enabled: gateway.controlUi.dangerouslyDisableDeviceAuth=true. Run `openclaw security audit`.
-```
-
-这表示你关闭了设备认证，适合本地临时调试，但不适合长期使用或暴露到公网
-
 ## 开发
 
 ### 本地构建
@@ -234,8 +216,8 @@ cd apps-image/apps/openclaw
 # 构建运行镜像
 docker buildx build -f ./Dockerfile -t openclaw:local --load .
 
-# 运行测试
-docker run --rm --name openclaw-local -p 18789:18789 -e DISABLE_DEVICE_AUTH=true openclaw:local
+# 测试镜像启动
+bash ./test.sh openclaw:local
 ```
 
 ### 调试 / 代码环境镜像
@@ -244,13 +226,25 @@ docker run --rm --name openclaw-local -p 18789:18789 -e DISABLE_DEVICE_AUTH=true
 
 ```bash
 docker buildx build -f ./Dockerfile.codebase -t openclaw:local-codebase --load .
+bash ./test.codebase.sh openclaw:local-codebase
 ```
+
+### 自动启动测试
+
+在仓库根目录运行 `mise run build:docker` 时，构建成功后会自动测试对应变体。也可以单独测试本地已有的镜像
+
+```bash
+mise run build:test apps/openclaw
+mise run build:test apps/openclaw codebase
+WAIT_SECONDS=180 mise run build:test apps/openclaw --image openclaw:custom
+```
+
+测试容器不连接外部网络，不映射宿主机端口，也不挂载已有配置。脚本默认等待 120 秒，直到 `/healthz` 和 `/readyz` 均可用。容器提前退出或等待超时会输出日志并返回非零退出码，测试结束后自动删除容器
 
 ## 注意事项
 
 - 建议始终挂载 `/home/openclaw/.openclaw`，否则容器重建后配置、token 和状态会丢失
 - 不显式设置 `OPENCLAW_GATEWAY_TOKEN` 时，Gateway Token 由入口脚本在启动时生成
-- `DISABLE_DEVICE_AUTH=true` 只建议用于本机调试，不建议在公网环境使用
 - 如果通过 `OC_*` 初始化了配置，后续修改优先直接编辑 `openclaw.json`
 
 ## 相关链接

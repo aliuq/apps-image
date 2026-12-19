@@ -293,6 +293,10 @@ function buildConfig(updates) {
     applyUpdate(config, update)
   }
 
+  // Drop retired Control UI flags from both individual OC_* variables and nested JSON.
+  delete config.gateway?.controlUi?.allowInsecureAuth
+  delete config.gateway?.controlUi?.dangerouslyDisableDeviceAuth
+
   return config
 }
 
