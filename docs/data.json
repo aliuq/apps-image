@@ -1,7 +1,37 @@
 {
-  "generated": "2026-12-19T18:41:08.000Z",
+  "generated": "2026-12-20T07:50:15.000Z",
   "total": 26,
   "apps": [
+    {
+      "name": "icones",
+      "type": "app",
+      "title": "Icones",
+      "slogan": "开源图标浏览器，搜索浏览 150,000+ 图标",
+      "description": "Icon Explorer with Instant searching, powered by Iconify",
+      "license": "MIT",
+      "variants": {
+        "latest": {
+          "version": "658a12d",
+          "sha": "658a12d518ed615afd80517f5378e323e6b43990",
+          "checkver": {
+            "type": "sha",
+            "repo": "https://github.com/antfu-collective/icones",
+            "branch": "main",
+            "processFiles": [
+              "Dockerfile"
+            ]
+          },
+          "enabled": true
+        }
+      },
+      "context": "apps/icones",
+      "readme": "README.md",
+      "skip": false,
+      "category": "app",
+      "readmePath": "apps/icones",
+      "hasReadme": true,
+      "updatedAt": "2026-12-20T07:50:15.000Z"
+    },
     {
       "name": "openclaw",
       "type": "app",
@@ -203,36 +233,6 @@
       "readmePath": "base/vscode",
       "hasReadme": true,
       "updatedAt": "2026-12-19T11:54:05.000Z"
-    },
-    {
-      "name": "icones",
-      "type": "app",
-      "title": "Icones",
-      "slogan": "开源图标浏览器，搜索浏览 150,000+ 图标",
-      "description": "Icon Explorer with Instant searching, powered by Iconify",
-      "license": "MIT",
-      "variants": {
-        "latest": {
-          "version": "622ba6a",
-          "sha": "622ba6a06ff9c5c6c2fa128d815a4acbc9bd3a53",
-          "checkver": {
-            "type": "sha",
-            "repo": "https://github.com/antfu-collective/icones",
-            "branch": "main",
-            "processFiles": [
-              "Dockerfile"
-            ]
-          },
-          "enabled": true
-        }
-      },
-      "context": "apps/icones",
-      "readme": "README.md",
-      "skip": false,
-      "category": "app",
-      "readmePath": "apps/icones",
-      "hasReadme": true,
-      "updatedAt": "2026-12-19T11:54:01.000Z"
     },
     {
       "name": "excalidraw",
