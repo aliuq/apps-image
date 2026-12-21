@@ -1,7 +1,37 @@
 {
-  "generated": "2026-12-20T14:24:36.000Z",
+  "generated": "2026-12-21T04:47:22.000Z",
   "total": 26,
   "apps": [
+    {
+      "name": "icones",
+      "type": "app",
+      "title": "Icones",
+      "slogan": "开源图标浏览器，搜索浏览 150,000+ 图标",
+      "description": "Icon Explorer with Instant searching, powered by Iconify",
+      "license": "MIT",
+      "variants": {
+        "latest": {
+          "version": "71aaa7e",
+          "sha": "71aaa7e31cbc5df035b3649264190a8f8915cc15",
+          "checkver": {
+            "type": "sha",
+            "repo": "https://github.com/antfu-collective/icones",
+            "branch": "main",
+            "processFiles": [
+              "Dockerfile"
+            ]
+          },
+          "enabled": true
+        }
+      },
+      "context": "apps/icones",
+      "readme": "README.md",
+      "skip": false,
+      "category": "app",
+      "readmePath": "apps/icones",
+      "hasReadme": true,
+      "updatedAt": "2026-12-21T04:47:22.000Z"
+    },
     {
       "name": "orca",
       "type": "app",
@@ -32,36 +62,6 @@
       "readmePath": "apps/orca",
       "hasReadme": true,
       "updatedAt": "2026-12-20T14:24:36.000Z"
-    },
-    {
-      "name": "icones",
-      "type": "app",
-      "title": "Icones",
-      "slogan": "开源图标浏览器，搜索浏览 150,000+ 图标",
-      "description": "Icon Explorer with Instant searching, powered by Iconify",
-      "license": "MIT",
-      "variants": {
-        "latest": {
-          "version": "658a12d",
-          "sha": "658a12d518ed615afd80517f5378e323e6b43990",
-          "checkver": {
-            "type": "sha",
-            "repo": "https://github.com/antfu-collective/icones",
-            "branch": "main",
-            "processFiles": [
-              "Dockerfile"
-            ]
-          },
-          "enabled": true
-        }
-      },
-      "context": "apps/icones",
-      "readme": "README.md",
-      "skip": false,
-      "category": "app",
-      "readmePath": "apps/icones",
-      "hasReadme": true,
-      "updatedAt": "2026-12-20T07:50:15.000Z"
     },
     {
       "name": "openclaw",
