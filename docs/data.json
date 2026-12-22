@@ -1,38 +1,7 @@
 {
-  "generated": "2026-12-22T13:57:31.000Z",
+  "generated": "2026-12-22T20:30:54.000Z",
   "total": 26,
   "apps": [
-    {
-      "name": "orca",
-      "type": "app",
-      "title": "Orca",
-      "slogan": "Bots inside your agent IDE.",
-      "description": "Run a fleet of coding agents across desktop, mobile, and remote workspaces.",
-      "license": "MIT",
-      "variants": {
-        "latest": {
-          "version": "1.4.319",
-          "sha": "1039097d43420466f3316995617c5ae525066317",
-          "checkver": {
-            "type": "release",
-            "repo": "stablyai/orca",
-            "tagPattern": "^v\\d+\\.\\d+\\.\\d+$",
-            "branch": "main",
-            "processFiles": [
-              "Dockerfile"
-            ]
-          },
-          "enabled": true
-        }
-      },
-      "context": "apps/orca",
-      "readme": "README.md",
-      "skip": false,
-      "category": "app",
-      "readmePath": "apps/orca",
-      "hasReadme": true,
-      "updatedAt": "2026-12-22T13:57:31.000Z"
-    },
     {
       "name": "excalidraw",
       "type": "app",
@@ -72,8 +41,8 @@
           "enabled": true
         },
         "dev": {
-          "version": "ef83808",
-          "sha": "ef83808fcbf0824361c656df229b41ba2d5bb9a4",
+          "version": "c2afe49",
+          "sha": "c2afe49b0c37eef1983e65fc6a4a15d873a1fd0c",
           "checkver": {
             "type": "sha",
             "repo": "excalidraw/excalidraw",
@@ -108,7 +77,38 @@
       "category": "app",
       "readmePath": "apps/excalidraw",
       "hasReadme": false,
-      "updatedAt": "2026-12-22T13:57:26.000Z"
+      "updatedAt": "2026-12-22T20:30:54.000Z"
+    },
+    {
+      "name": "orca",
+      "type": "app",
+      "title": "Orca",
+      "slogan": "Bots inside your agent IDE.",
+      "description": "Run a fleet of coding agents across desktop, mobile, and remote workspaces.",
+      "license": "MIT",
+      "variants": {
+        "latest": {
+          "version": "1.4.319",
+          "sha": "1039097d43420466f3316995617c5ae525066317",
+          "checkver": {
+            "type": "release",
+            "repo": "stablyai/orca",
+            "tagPattern": "^v\\d+\\.\\d+\\.\\d+$",
+            "branch": "main",
+            "processFiles": [
+              "Dockerfile"
+            ]
+          },
+          "enabled": true
+        }
+      },
+      "context": "apps/orca",
+      "readme": "README.md",
+      "skip": false,
+      "category": "app",
+      "readmePath": "apps/orca",
+      "hasReadme": true,
+      "updatedAt": "2026-12-22T13:57:31.000Z"
     },
     {
       "name": "openclaw",
