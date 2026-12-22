@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-21T23:07:49.000Z",
+  "generated": "2026-12-22T06:12:09.000Z",
   "total": 26,
   "apps": [
     {
@@ -11,8 +11,8 @@
       "license": "MIT",
       "variants": {
         "latest": {
-          "version": "1.4.317",
-          "sha": "5a2408883302b8630fb6552c7cfda6ee25221fda",
+          "version": "1.4.318",
+          "sha": "a00f02cf34e7c0a87f1383e17332879d9230829b",
           "checkver": {
             "type": "release",
             "repo": "stablyai/orca",
@@ -31,7 +31,7 @@
       "category": "app",
       "readmePath": "apps/orca",
       "hasReadme": true,
-      "updatedAt": "2026-12-21T23:07:49.000Z"
+      "updatedAt": "2026-12-22T06:12:09.000Z"
     },
     {
       "name": "openclaw",
