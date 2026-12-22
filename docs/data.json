@@ -1,7 +1,37 @@
 {
-  "generated": "2026-12-22T20:30:59.000Z",
+  "generated": "2026-12-22T20:31:04.000Z",
   "total": 26,
   "apps": [
+    {
+      "name": "posewear",
+      "type": "app",
+      "title": "衣姿 PoseWear",
+      "slogan": "姿势、服装、人像参考图库，附中英文提示词，可在浏览器里 AI 试穿",
+      "description": "PoseWear 是一个纯静态参考图站点：姿势、深度姿势、服装、动画服装、人像、发型、表情、历代服饰、场景、光影、道具和家具图库，附中英文提示词，可在浏览器中用自备 API Key 进行 AI 试穿",
+      "license": "MIT",
+      "variants": {
+        "latest": {
+          "version": "69a74f3",
+          "sha": "69a74f361c509070cd7537c9d96b568cb9ac10c1",
+          "checkver": {
+            "type": "sha",
+            "repo": "https://github.com/atuizz/posewear",
+            "branch": "main",
+            "processFiles": [
+              "Dockerfile"
+            ]
+          },
+          "enabled": true
+        }
+      },
+      "context": "apps/posewear",
+      "readme": "README.md",
+      "skip": false,
+      "category": "app",
+      "readmePath": "apps/posewear",
+      "hasReadme": true,
+      "updatedAt": "2026-12-22T20:31:04.000Z"
+    },
     {
       "name": "openclaw",
       "type": "app",
@@ -310,36 +340,6 @@
       "readmePath": "base/vscode",
       "hasReadme": true,
       "updatedAt": "2026-12-19T11:54:05.000Z"
-    },
-    {
-      "name": "posewear",
-      "type": "app",
-      "title": "衣姿 PoseWear",
-      "slogan": "姿势、服装、人像参考图库，附中英文提示词，可在浏览器里 AI 试穿",
-      "description": "PoseWear 是一个纯静态参考图站点：姿势、深度姿势、服装、动画服装、人像、发型、表情、历代服饰、场景、光影、道具和家具图库，附中英文提示词，可在浏览器中用自备 API Key 进行 AI 试穿",
-      "license": "MIT",
-      "variants": {
-        "latest": {
-          "version": "069d394",
-          "sha": "069d3946634be6a128dcb85970e3f7ee24ea1a7b",
-          "checkver": {
-            "type": "sha",
-            "repo": "https://github.com/atuizz/posewear",
-            "branch": "main",
-            "processFiles": [
-              "Dockerfile"
-            ]
-          },
-          "enabled": true
-        }
-      },
-      "context": "apps/posewear",
-      "readme": "README.md",
-      "skip": false,
-      "category": "app",
-      "readmePath": "apps/posewear",
-      "hasReadme": true,
-      "updatedAt": "2026-12-17T05:13:56.000Z"
     },
     {
       "name": "lsky",
