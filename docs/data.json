@@ -40,8 +40,8 @@
       "license": "MIT",
       "variants": {
         "latest": {
-          "version": "1.4.320",
-          "sha": "c8fecc7869c364120d9b0c0b45bdf128e4a5a538",
+          "version": "1.4.321",
+          "sha": "c1a350d99a4b432f682ab13b661423512e06d585",
           "checkver": {
             "type": "release",
             "repo": "stablyai/orca",
@@ -60,7 +60,7 @@
       "category": "app",
       "readmePath": "apps/orca",
       "hasReadme": true,
-      "updatedAt": "2026-12-23T08:47:27.000Z"
+      "updatedAt": "2026-12-23T17:19:27.000Z"
     },
     {
       "name": "posewear",
