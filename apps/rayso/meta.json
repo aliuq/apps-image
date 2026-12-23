@@ -6,8 +6,8 @@
   "license": "MIT",
   "variants": {
     "latest": {
-      "version": "1298a94",
-      "sha": "1298a944166d53d59e6211609366cbfdd08da623",
+      "version": "8f5aeed",
+      "sha": "8f5aeedd8d62b5be27f123fbbb68fbf7c7fd56f8",
       "checkver": {
         "type": "sha",
         "repo": "raycast/ray-so"
