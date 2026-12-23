@@ -1,6 +1,6 @@
 FROM alpine/git AS base
 WORKDIR /app
-ARG VERSION=0296d29
+ARG VERSION=bb62e38
 RUN git clone https://github.com/manuelernestog/weektodo . && git checkout ${VERSION}
 
 FROM node:24.22.1-alpine3.24 AS builder

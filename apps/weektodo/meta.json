@@ -7,8 +7,8 @@
   "license": "GPL-3.0 license",
   "variants": {
     "latest": {
-      "version": "2.2.0",
-      "sha": "0296d299bd819e5cf31cf993bad9482fd7787981",
+      "version": "3.0.0",
+      "sha": "bb62e385fa5a1191dba05540ae2278ccc6fc67b7",
       "checkver": {
         "type": "version",
         "repo": "https://github.com/manuelernestog/weektodo",
