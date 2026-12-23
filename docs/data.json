@@ -1,7 +1,36 @@
 {
-  "generated": "2026-12-23T08:47:27.000Z",
+  "generated": "2026-12-23T17:19:31.000Z",
   "total": 26,
   "apps": [
+    {
+      "name": "rayso",
+      "type": "app",
+      "title": "ray.so",
+      "description": "Create code snippets, browse AI prompts, create extension icons and more.",
+      "license": "MIT",
+      "variants": {
+        "latest": {
+          "version": "8f5aeed",
+          "sha": "8f5aeedd8d62b5be27f123fbbb68fbf7c7fd56f8",
+          "checkver": {
+            "type": "sha",
+            "repo": "raycast/ray-so",
+            "branch": "main",
+            "processFiles": [
+              "Dockerfile"
+            ]
+          },
+          "enabled": true
+        }
+      },
+      "context": "apps/rayso",
+      "readme": "README.md",
+      "skip": false,
+      "category": "app",
+      "readmePath": "apps/rayso",
+      "hasReadme": true,
+      "updatedAt": "2026-12-23T17:19:31.000Z"
+    },
     {
       "name": "orca",
       "type": "app",
@@ -639,35 +668,6 @@
       "readmePath": "apps/readest",
       "hasReadme": true,
       "updatedAt": "2026-11-26T23:03:25.000Z"
-    },
-    {
-      "name": "rayso",
-      "type": "app",
-      "title": "ray.so",
-      "description": "Create code snippets, browse AI prompts, create extension icons and more.",
-      "license": "MIT",
-      "variants": {
-        "latest": {
-          "version": "1298a94",
-          "sha": "1298a944166d53d59e6211609366cbfdd08da623",
-          "checkver": {
-            "type": "sha",
-            "repo": "raycast/ray-so",
-            "branch": "main",
-            "processFiles": [
-              "Dockerfile"
-            ]
-          },
-          "enabled": true
-        }
-      },
-      "context": "apps/rayso",
-      "readme": "README.md",
-      "skip": false,
-      "category": "app",
-      "readmePath": "apps/rayso",
-      "hasReadme": true,
-      "updatedAt": "2026-11-23T20:12:49.000Z"
     },
     {
       "name": "yulegeyu",
