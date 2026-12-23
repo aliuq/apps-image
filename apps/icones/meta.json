@@ -7,8 +7,8 @@
   "license": "MIT",
   "variants": {
     "latest": {
-      "version": "71aaa7e",
-      "sha": "71aaa7e31cbc5df035b3649264190a8f8915cc15",
+      "version": "1235564",
+      "sha": "12355649419e1db43a8e0c8d0af87d090f2b319d",
       "checkver": {
         "type": "sha",
         "repo": "https://github.com/antfu-collective/icones"
