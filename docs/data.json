@@ -1,7 +1,38 @@
 {
-  "generated": "2026-12-25T13:26:32.000Z",
+  "generated": "2026-12-25T19:53:19.000Z",
   "total": 26,
   "apps": [
+    {
+      "name": "orca",
+      "type": "app",
+      "title": "Orca",
+      "slogan": "Bots inside your agent IDE.",
+      "description": "Run a fleet of coding agents across desktop, mobile, and remote workspaces.",
+      "license": "MIT",
+      "variants": {
+        "latest": {
+          "version": "1.4.323",
+          "sha": "d0ea8932dcc60124d16507afa9c7b3b31a541d27",
+          "checkver": {
+            "type": "release",
+            "repo": "stablyai/orca",
+            "tagPattern": "^v\\d+\\.\\d+\\.\\d+$",
+            "branch": "main",
+            "processFiles": [
+              "Dockerfile"
+            ]
+          },
+          "enabled": true
+        }
+      },
+      "context": "apps/orca",
+      "readme": "README.md",
+      "skip": false,
+      "category": "app",
+      "readmePath": "apps/orca",
+      "hasReadme": true,
+      "updatedAt": "2026-12-25T19:53:19.000Z"
+    },
     {
       "name": "icones",
       "type": "app",
@@ -31,37 +62,6 @@
       "readmePath": "apps/icones",
       "hasReadme": true,
       "updatedAt": "2026-12-25T13:26:32.000Z"
-    },
-    {
-      "name": "orca",
-      "type": "app",
-      "title": "Orca",
-      "slogan": "Bots inside your agent IDE.",
-      "description": "Run a fleet of coding agents across desktop, mobile, and remote workspaces.",
-      "license": "MIT",
-      "variants": {
-        "latest": {
-          "version": "1.4.322",
-          "sha": "c5ec58c36a9a914e56abd73b93273a5717efbe80",
-          "checkver": {
-            "type": "release",
-            "repo": "stablyai/orca",
-            "tagPattern": "^v\\d+\\.\\d+\\.\\d+$",
-            "branch": "main",
-            "processFiles": [
-              "Dockerfile"
-            ]
-          },
-          "enabled": true
-        }
-      },
-      "context": "apps/orca",
-      "readme": "README.md",
-      "skip": false,
-      "category": "app",
-      "readmePath": "apps/orca",
-      "hasReadme": true,
-      "updatedAt": "2026-12-24T19:58:53.000Z"
     },
     {
       "name": "rayso",
