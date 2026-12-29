@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-28T16:26:43.000Z",
+  "generated": "2026-12-29T00:45:55.000Z",
   "total": 26,
   "apps": [
     {
@@ -11,8 +11,8 @@
       "license": "MIT",
       "variants": {
         "latest": {
-          "version": "1.4.325",
-          "sha": "baae60bf2c9fa34f072c8b6b7c4863ec8859c8cb",
+          "version": "1.4.326",
+          "sha": "27524a42ce82a97ec55cf1ea27f0c7c4179a1dd2",
           "checkver": {
             "type": "release",
             "repo": "stablyai/orca",
@@ -31,7 +31,7 @@
       "category": "app",
       "readmePath": "apps/orca",
       "hasReadme": true,
-      "updatedAt": "2026-12-28T16:26:43.000Z"
+      "updatedAt": "2026-12-29T00:45:55.000Z"
     },
     {
       "name": "icones",
