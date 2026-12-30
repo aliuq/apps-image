@@ -7,8 +7,8 @@
   "license": "MIT",
   "variants": {
     "latest": {
-      "version": "1.4.327",
-      "sha": "34283ef696c52425cdcc9b72a966585890ca8aef",
+      "version": "1.4.328",
+      "sha": "4f816346f01766765b7f5898dac160e3fed0160a",
       "checkver": {
         "type": "release",
         "repo": "stablyai/orca",
