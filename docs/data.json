@@ -160,8 +160,8 @@
       "license": "MIT",
       "variants": {
         "latest": {
-          "version": "5e6c88a",
-          "sha": "5e6c88ace9208af8124bd3c3fe9a9b44b71c4ae7",
+          "version": "9faedb8",
+          "sha": "9faedb8b6e3fcf08c9f602b60750dfbb77370862",
           "checkver": {
             "type": "sha",
             "repo": "https://github.com/antfu-collective/icones",
@@ -179,7 +179,7 @@
       "category": "app",
       "readmePath": "apps/icones",
       "hasReadme": true,
-      "updatedAt": "2026-12-28T16:26:39.000Z"
+      "updatedAt": "2026-12-29T09:30:34.000Z"
     },
     {
       "name": "excalidraw",
